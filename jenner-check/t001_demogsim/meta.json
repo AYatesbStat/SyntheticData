@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_demogsim",
+  "source_file": "RV575_MockDemogs_AY.sas",
+  "source_blob_sha": "1eda844912aa357acbf6b078c7f74697d81c89c3",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Demographic mock-data generator (PROC FORMAT + data randIDs + data demogsim, lines 82-231) plus the PROC FREQ summary (lines 260-270). Original read Mddat.randomization from an external libname and wrote to mddat.demogsim; substituted a small inline mock randomization dataset (20 rows) and WORK-library output so the rand()-driven probability logic runs standalone. Deterministic via call streaminit(432121)."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_transvar_macro",
+  "source_file": "RV575_MockDemogs_AY.sas",
+  "source_blob_sha": "1eda844912aa357acbf6b078c7f74697d81c89c3",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Caller for the %transvar macro (lines 1408-1420), a wide-to-long transpose helper called 9 times in the source (lines 1435-1443) against diarySyswide -- a dataset assembled over ~1300 lines earlier in the same program from an external CRF mock dataset under an unavailable libname. Supplied a small mock wide-format diary dataset (3 subjects, dcsfatigue_day1..dcsfatigue_day14) matching the column shape %transvar's PROC TRANSPOSE consumes, and called the macro body verbatim, unmodified. Deterministic (no random functions)."
+}

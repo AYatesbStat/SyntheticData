@@ -1,0 +1,229 @@
+NOTE: Option OBS changed to 200.
+NOTE: DATA mockdiary
+
+NOTE: Processing inline DATALINES (28 lines)
+
+NOTE: Read 28 rows from DATALINES.
+NOTE: Wrote mockdiary (28 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MLOGIC(AEDATES):  Beginning execution.
+MLOGIC(AEDATES):  Parameter DATA has value mockdiary
+MLOGIC(AEDATES):  Parameter VAR has value dclpain
+MLOGIC(AEDATES):  Parameter AETERM has value "Localized Pain"
+MLOGIC(AEDATES):  Parameter ST has value 
+MLOGIC(AEDATES):  Parameter ED has value 
+SYMBOLGEN:  Macro variable DATA resolves to mockdiary
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable AETERM resolves to "Localized Pain"
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+SYMBOLGEN:  Macro variable VAR resolves to dclpain
+MPRINT(AEDATES):   proc transpose data=mockdiary out=transdclpain prefix=dclpainday_;
+MPRINT(AEDATES):   by subjid visit vacvisdat aestdat ;
+MPRINT(AEDATES):   id day;
+MPRINT(AEDATES):   var dclpain;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   data process1;
+MPRINT(AEDATES):   retain subjid  visit vacvisdat aestdat dclpainday_1-dclpainday_14;
+MPRINT(AEDATES):   set transdclpain;
+MPRINT(AEDATES):   if dclpainday_1 <3 and dclpainday_2<3 and dclpainday_3<3 and dclpainday_4<3 and dclpainday_5<3 and dclpainday_6<3 and dclpainday_7<3 and dclpainday_8<3  and
+MPRINT(AEDATES):   dclpainday_9<3  and dclpainday_10<3  and dclpainday_11<3  and dclpainday_12<3  and dclpainday_13<3  and dclpainday_14<1   then delflg=1;
+MPRINT(AEDATES):   if delflg=1 then delete;
+MPRINT(AEDATES):   drop _name_ delflg;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   data enddatesdclpain;
+MPRINT(AEDATES):   set process1;
+MPRINT(AEDATES):   array varday [14] dclpainday_1-dclpainday_14;
+MPRINT(AEDATES):   array AEsubstart_ [16];
+MPRINT(AEDATES):   array AEsubend_ [16];
+MPRINT(AEDATES):   do i=1 to dim(varday);
+MPRINT(AEDATES):   j=i-1;
+MPRINT(AEDATES):   if i=1 then do;
+MPRINT(AEDATES):   if varday[i] ne . then dayset= input(compress(vname(varday[i]),,'kd'), 6.);
+MPRINT(AEDATES):   if varday[i] ne . then AEsubstart_[i]=intnx('day', vacvisdat, dayset);
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   else do;
+MPRINT(AEDATES):   if varday[i] ne . then dayset= input(compress(vname(varday[i]),,'kd'), 6.);
+MPRINT(AEDATES):   if varday[i] ne . then do;
+MPRINT(AEDATES):   if varday[j]=varday[i] then AEsubstart_[i]=AEsubstart_[j];
+MPRINT(AEDATES):   else if varday[j] ne varday[i] then	do;
+MPRINT(AEDATES):   AEsubstart_[i]=intnx('day', vacvisdat, dayset);
+MPRINT(AEDATES):   AEsubend_[j]=AEsubstart_[i]-1;
+MPRINT(AEDATES):   if varday[j]=. and varday[i] ne . then AEsubend_[j]=.;
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   if varday[i]=. and varday[j] ne . then do;
+MPRINT(AEDATES):   dayset= input(compress(vname(varday[j]),,'kd'), 6.);
+MPRINT(AEDATES):   AEsubend_[j]=intnx('day', vacvisdat, dayset);
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   if i=14 then do;
+MPRINT(AEDATES):   AEsubend_[i]=intnx('day',AEsubstart_[i],rand('uniform',1,3));
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   end;
+MPRINT(AEDATES):   format AEsubstart_1-AEsubstart_16 mmddyy10.;
+MPRINT(AEDATES):   format AEsubend_1-AEsubend_16 mmddyy10.;
+MPRINT(AEDATES):   drop  i j dayset ;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   proc transpose data=enddatesdclpain out=transbackdclpain;
+MPRINT(AEDATES):   by subjid visit;
+MPRINT(AEDATES):   var dclpainday_1-dclpainday_14;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   data returndclpain;
+MPRINT(AEDATES):   length AeTerm $20;
+MPRINT(AEDATES):   set transbackdclpain (rename=(col1=aeSEV));
+MPRINT(AEDATES):   day=input(substr(_name_,index(_name_,'_')+1), 5.);
+MPRINT(AEDATES):   drop _name_;
+MPRINT(AEDATES):   AeTerm="Localized Pain";
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   proc transpose data=enddatesdclpain out=transbackstrtdclpain;
+MPRINT(AEDATES):   by subjid visit;
+MPRINT(AEDATES):   var AEsubstart_1-AEsubstart_14;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   data returnstartdclpain;
+MPRINT(AEDATES):   set transbackstrtdclpain (rename=(col1=AEstdat));
+MPRINT(AEDATES):   day=input(substr(_name_,index(_name_,'_')+1), 5.);
+MPRINT(AEDATES):   drop _name_;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   proc transpose data=enddatesdclpain out=transbackenddclpain;
+MPRINT(AEDATES):   by subjid visit;
+MPRINT(AEDATES):   var AEsubend_1-aesubend_14;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   data returnenddclpain;
+MPRINT(AEDATES):   set transbackenddclpain (rename=(col1=AEendat));
+MPRINT(AEDATES):   day=input(substr(_name_,index(_name_,'_')+1), 5.);
+MPRINT(AEDATES):   drop _name_;
+MPRINT(AEDATES):   run;
+MPRINT(AEDATES):   proc sort data=returndclpain; by subjid visit day;run;
+MPRINT(AEDATES):   proc sort data=returnstartdclpain; by subjid visit day;run;
+MPRINT(AEDATES):   proc sort data=returnenddclpain; by subjid visit day;run;
+MPRINT(AEDATES):   data AEdates_dclpain;
+MPRINT(AEDATES):   merge returndclpain returnstartdclpain returnenddclpain;
+MPRINT(AEDATES):   by subjid visit day;
+MPRINT(AEDATES):   run;
+NOTE: PROC TRANSPOSE data=mockdiary
+
+NOTE: Created 2 rows.
+NOTE: Output written to /tmp/work/r_811eadee7bef415d8585f9e24a4a5c7a/work/a2e798ee-199c-45dc-9eb2-2cf8f6308e18/transdclpain.avro.
+NOTE: DATA process1
+
+
+NOTE: Read 2 rows from transdclpain.
+NOTE: Wrote process1 (1 rows, 18 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA enddatesdclpain
+
+
+NOTE: Read 1 rows from process1.
+NOTE: Wrote enddatesdclpain (1 rows, 50 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC TRANSPOSE data=enddatesdclpain
+
+NOTE: Created 14 rows.
+NOTE: Output written to /tmp/work/r_811eadee7bef415d8585f9e24a4a5c7a/work/a2e798ee-199c-45dc-9eb2-2cf8f6308e18/transbackdclpain.avro.
+NOTE: DATA returndclpain
+
+
+NOTE: Read 14 rows from transbackdclpain.
+NOTE: Wrote returndclpain (14 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC TRANSPOSE data=enddatesdclpain
+
+NOTE: Created 14 rows.
+NOTE: Output written to /tmp/work/r_811eadee7bef415d8585f9e24a4a5c7a/work/a2e798ee-199c-45dc-9eb2-2cf8f6308e18/transbackstrtdclpain.avro.
+NOTE: DATA returnstartdclpain
+
+
+NOTE: Read 14 rows from transbackstrtdclpain.
+NOTE: Wrote returnstartdclpain (14 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC TRANSPOSE data=enddatesdclpain
+
+NOTE: Created 14 rows.
+NOTE: Output written to /tmp/work/r_811eadee7bef415d8585f9e24a4a5c7a/work/a2e798ee-199c-45dc-9eb2-2cf8f6308e18/transbackenddclpain.avro.
+NOTE: DATA returnenddclpain
+
+
+NOTE: Read 14 rows from transbackenddclpain.
+NOTE: Wrote returnenddclpain (14 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=returndclpain
+
+NOTE: Read 14 rows from returndclpain.
+NOTE: Wrote returndclpain (14 rows, 5 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=returnstartdclpain
+
+NOTE: Read 14 rows from returnstartdclpain.
+NOTE: Wrote returnstartdclpain (14 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=returnenddclpain
+
+NOTE: Read 14 rows from returnenddclpain.
+NOTE: Wrote returnenddclpain (14 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA AEdates_dclpain
+
+NOTE: Stream 1 processed 14 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 14 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 3 processed 14 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote AEdates_dclpain (14 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=AEdates_dclpain
+
+NOTE: PROC PRINT completed: 14 observations printed, 7 variables

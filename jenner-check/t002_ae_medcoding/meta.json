@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ae_medcoding",
+  "source_file": "RV575_AE_MedDRA.sas",
+  "source_blob_sha": "60204df5f8996650dbf926768351411ea90f6eee",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Full program: extract unique uppercased AE terms (data aeterm + proc sort nodupkey), then merge MedDRA-coded terms back onto the AE dataset (data AE_coded). Original read datalive.ae from an external libname and imported a manually-coded xlsx export (Mock_AE_Term_coded.xlsx, produced offline and not in the repo); substituted a small inline mock ae dataset and an inline meddra_code dataset with the same columns proc import would have produced. Added two PROC PRINTs to surface real output. Deterministic (no random functions)."
+}

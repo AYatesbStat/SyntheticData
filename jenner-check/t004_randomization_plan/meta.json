@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_randomization_plan",
+  "source_file": "RV575_Mock_MLP.sas",
+  "source_blob_sha": "b18a714fd8554f7218841fbba0580be81d138d20",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Block randomization scheme (lines 304-375): three seeded PROC PLAN calls generating strat/block/treatment assignments for a sentinel group, a rebalancing group, and remaining participants, followed by treatment-to-group recoding and a PROC APPEND + PROC FREQ summary. Fully self-contained in the source (PROC PLAN generates its own data; no external libname needed for this section), so no substitution was required beyond copying the block verbatim. Deterministic (seed=12345678 on each PROC PLAN call)."
+}

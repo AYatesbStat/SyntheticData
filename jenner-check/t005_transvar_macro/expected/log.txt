@@ -1,0 +1,30 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA diarysyswide
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: Read 3 rows from DATALINES.
+NOTE: Wrote diarysyswide (3 rows, 16 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC TRANSPOSE data=diarysyswide
+
+NOTE: Created 42 rows.
+NOTE: Output written to /tmp/work/r_e82b61477360434081a4c93af8685d65/work/014632cc-d6b3-4d7c-8220-6f434082bca4/transfatigue1.avro.
+NOTE: DATA fatigueL
+
+
+NOTE: Read 42 rows from transfatigue1.
+NOTE: Wrote fatigueL (42 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=fatigueL
+
+NOTE: Read 42 rows from fatigueL.
+NOTE: Wrote fatigueL (42 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=fatigueL
+
+NOTE: PROC PRINT completed: 42 observations printed, 4 variables

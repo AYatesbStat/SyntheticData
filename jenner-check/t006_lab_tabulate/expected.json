@@ -1,0 +1,12 @@
+{
+  "_captured_at": "2026-08-20T14:42:00Z",
+  "_captured_run_id": "r_7bde08ce1d0b42268eebd6a35b930ce5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote lbhem_orig (10 rows, 16 columns).",
+    "NOTE: PROC TABULATE"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-08-20T14:15:00Z",
+  "_captured_run_id": "r_5e366b64a40f481bb026fe7434e3772c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote aetermout",
+    "NOTE: Wrote AE_coded",
+    "NOTE: PROC PRINT completed"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

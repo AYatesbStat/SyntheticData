@@ -1,0 +1,44 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC PLAN
+NOTE: Design written (6 rows, 4 columns)
+NOTE: PROC PLAN statement used.
+NOTE: PROC PLAN
+NOTE: Design written (9 rows, 4 columns)
+NOTE: PROC PLAN statement used.
+NOTE: PROC PLAN
+NOTE: Design written (45 rows, 4 columns)
+NOTE: PROC PLAN statement used.
+NOTE: DATA random1a
+
+
+NOTE: Read 6 rows from rlist1a.
+NOTE: Wrote random1a (6 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA random1b
+
+
+NOTE: Read 9 rows from rlist1b.
+NOTE: Wrote random1b (9 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA random2
+
+
+NOTE: Read 45 rows from rlist2.
+NOTE: Wrote random2 (45 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC APPEND base=random1a data=random1b
+
+NOTE: Appended 9 rows.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC APPEND base=random1a data=random2
+
+NOTE: Appended 45 rows.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

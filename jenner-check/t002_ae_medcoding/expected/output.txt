@@ -1,0 +1,21 @@
+
+             aeterm
+CHILLS
+FATIGUE
+FEVER
+HEADACHE
+INJECTION SITE PAIN
+MUSCLE ACHES
+NAUSEA
+
+  subjid  aespid               aeterm            meddra_pt
+575-0001       1  INJECTION SITE PAIN  Injection site pain
+575-0001       2  FATIGUE              Fatigue
+575-0002       1  HEADACHE             Headache
+575-0003       1  INJECTION SITE PAIN  Injection site pain
+575-0004       1  FEVER                Pyrexia
+575-0005       1  NAUSEA               Nausea
+575-0006       1  FATIGUE              Fatigue
+575-0007       1  CHILLS               Chills
+575-0008       1  HEADACHE             Headache
+575-0009       1  MUSCLE ACHES         Myalgia
