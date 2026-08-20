@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_aedates_macro",
+  "source_file": "RV575_AEcrf_AY.sas",
+  "source_blob_sha": "e8e9e53a1c70d700081c210d13809bfd2bfe7872",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Caller for the %AEdates macro (lines 187-297), which is defined but only ever invoked (13 times, lines 299-311) against AEbaseC -- a dataset built up over ~150 lines earlier in the same program from three external CRF mock datasets under an unavailable libname. Supplied a small mock diary dataset shaped exactly like AEdates' expected input (subjid, visit, vacvisdat, aestdat, plus a daily severity column across days 1-14 for two subjects: one crossing the grade-3+ AE threshold, one entirely below it, exercising the macro's delflg drop logic) and called the macro body verbatim, unmodified. Two mock-data informat bugs were found and fixed during self-check (see run log / set/ regression test); the macro logic itself is unmodified from source."
+}

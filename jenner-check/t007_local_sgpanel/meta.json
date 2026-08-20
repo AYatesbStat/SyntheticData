@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_local_sgpanel",
+  "source_file": "RV575_MockDemogs_AY.sas",
+  "source_blob_sha": "1eda844912aa357acbf6b078c7f74697d81c89c3",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Local-reactogenicity PROC SGPANEL trellis plot (lines 1017-1030): a lattice panel by visit x symptom, with a severity-by-day series line per panel. Original filtered local_0001 (built over ~900 lines from an external CRF mock dataset under an unavailable libname) to one subject; substituted a small inline mock dataset (2 visits x 2 symptom types x 8 days) with the same subjid/visit/loc_symp/day/Intensity shape. The SGPANEL step itself is unchanged from source. Produces PNG/SVG graphics output (not committed to the bundle; the runner's expected.json checks status/log only)."
+}

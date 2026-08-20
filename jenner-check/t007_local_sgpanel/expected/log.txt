@@ -1,0 +1,14 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA local_0002
+
+NOTE: Processing inline DATALINES (32 lines)
+
+NOTE: Read 32 rows from DATALINES.
+NOTE: Wrote local_0002 (32 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: ODS Graphics is ON (width=9in, height=480px, format=SVG).
+NOTE: PROC SGPANEL data=local_0002
+
+NOTE: PROC SGPANEL output written to: ./ods_output/sgpanel.svg

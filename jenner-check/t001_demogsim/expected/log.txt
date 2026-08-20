@@ -1,0 +1,38 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA randomization
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote randomization (20 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT gendr defined (3 ranges).
+NOTE: FORMAT sex defined (3 ranges).
+NOTE: FORMAT agecat defined (5 ranges).
+NOTE: FORMAT etnc defined (2 ranges).
+NOTE: FORMAT raceRoot defined (7 ranges).
+NOTE: FORMAT edu defined (5 ranges).
+NOTE: FORMAT occupat defined (11 ranges).
+NOTE: FORMAT lclsymp defined (4 ranges).
+NOTE: DATA randIDs
+
+
+NOTE: Read 18 rows from randomization.
+NOTE: Wrote randIDs (18 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA demogsim
+
+
+NOTE: Read 18 rows from randids.
+NOTE: Wrote demogsim (18 rows, 16 columns).
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

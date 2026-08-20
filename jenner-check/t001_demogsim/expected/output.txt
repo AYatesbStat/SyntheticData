@@ -1,0 +1,57 @@
+                                                   The FREQ Procedure
+
+                                    Cumulative    Cumulative
+agecat    Frequency    Percent     Frequency      Percent
+---------------------------------------------------------------
+18-20             1      5.56            1         5.56
+21-24             2     11.11            3        16.67
+25-34             8     44.44           11        61.11
+35-44             6     33.33           17        94.44
+45-55             1      5.56           18       100.00
+
+                                         Cumulative    Cumulative
+gender         Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+Male                  12     66.67           12        66.67
+Female                 5     27.78           17        94.44
+Transgender            1      5.56           18       100.00
+
+                                             Cumulative    Cumulative
+biosex             Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------
+Male                      13     72.22           13        72.22
+Female                     4     22.22           17        94.44
+Undiferentiated            1      5.56           18       100.00
+
+                                                 Cumulative    Cumulative
+ethnic                 Frequency    Percent     Frequency      Percent
+----------------------------------------------------------------------------
+Non-Hispanic/Latino           15     83.33           15        83.33
+Hispanic/Latino                3     16.67           18       100.00
+
+                                                       Cumulative    Cumulative
+race                         Frequency    Percent     Frequency      Percent
+----------------------------------------------------------------------------------
+White                                6     33.33            6        33.33
+Black or African American            8     44.44           14        77.78
+Asian                                1      5.56           15        83.33
+Other, Specify                       3     16.67           18       100.00
+
+                                                  Cumulative    Cumulative
+edlevel_scorres         Frequency    Percent     Frequency      Percent
+-----------------------------------------------------------------------------
+Primary Education               1      5.56            1         5.56
+Undergraduate Degree            4     22.22            5        27.78
+Graduate Degree                 7     38.89           12        66.67
+Other,Specify                   6     33.33           18       100.00
+
+                                                 Cumulative    Cumulative
+occup                  Frequency    Percent     Frequency      Percent
+----------------------------------------------------------------------------
+Business                       5     27.78            5        27.78
+Constrution/Trade              2     11.11            7        38.89
+Food/Retail                    1      5.56            8        44.44
+Government                     4     22.22           12        66.67
+ Health                        2     11.11           14        77.78
+Student                        1      5.56           15        83.33
+Retired/Not Working            3     16.67           18       100.00

@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-08-20T14:10:00Z",
+  "_captured_run_id": "r_70c04aa2b5b043eca9cfe613c42dec45",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote randIDs (18 rows, 2 columns).",
+    "NOTE: Wrote demogsim (18 rows, 16 columns).",
+    "NOTE: FORMAT gendr defined (3 ranges).",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

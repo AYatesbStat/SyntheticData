@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_lab_tabulate",
+  "source_file": "RV575_Mock_MLP.sas",
+  "source_blob_sha": "b18a714fd8554f7218841fbba0580be81d138d20",
+  "source_commit": "7175cbcdae1d3e4cc197e8ca5208b0460c74e8bd",
+  "notes": "Hematology-panel PROC TABULATE summary (lines 158-162): N/NMISS/MIN/MEDIAN/MAX across a standard CBC-with-differential column set. Original read mockdata.lbhem_orig, populated via PROC IMPORT of an external .xls file under an unavailable libname; substituted a small inline mock dataset (10 rows, including a couple of missing values to exercise NMISS) with the same hematology columns. The TABULATE step itself is unchanged from source."
+}
